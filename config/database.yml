@@ -58,18 +58,18 @@ test:
 production:
   primary: &primary_production
     <<: *default
-    database: hungryhub_api_production
-    username: hungryhub_api
-    password: <%= ENV["HUNGRYHUB_API_DATABASE_PASSWORD"] %>
+    database: <%= ENV['DB_NAME'] %>
+    username: <%= ENV['DB_USERNAME'] %>
+    password: <%= ENV['DB_PASSWORD'] %>
   cache:
     <<: *primary_production
-    database: hungryhub_api_production_cache
+    database: <%= ENV['DB_NAME'] %>
     migrations_paths: db/cache_migrate
   queue:
     <<: *primary_production
-    database: hungryhub_api_production_queue
+    database: <%= ENV['DB_NAME'] %>
     migrations_paths: db/queue_migrate
   cable:
     <<: *primary_production
-    database: hungryhub_api_production_cable
+    database: <%= ENV['DB_NAME'] %>
     migrations_paths: db/cable_migrate
