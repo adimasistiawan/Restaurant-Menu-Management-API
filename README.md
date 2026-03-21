@@ -33,11 +33,7 @@ bundle install
 Create `.env` file:
 
 ```env
-DB_HOST=127.0.0.1
-DB_USERNAME=root
-DB_PASSWORD=password
-DB_NAME=hungryhub_development
-DB_PORT=3306
+DATABASE_URL=mysql2://root:password@127.0.0.1:3306/hungryhub_development
 ```
 
 ---
