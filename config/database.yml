@@ -56,4 +56,8 @@ test:
 # for a full overview on how database connection configuration can be specified.
 #
 production:
-  url: <%= ENV.fetch("DATABASE_URL") %>
+  primary:
+    url: <%= ENV.fetch("DATABASE_URL") %>
+  cable:
+    url: <%= ENV.fetch("CABLE_DATABASE_URL", ENV.fetch("DATABASE_URL")) %>
+    database_tasks: false
