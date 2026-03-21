@@ -56,20 +56,4 @@ test:
 # for a full overview on how database connection configuration can be specified.
 #
 production:
-  primary: &primary_production
-    <<: *default
-    database: <%= ENV['DB_NAME'] %>
-    username: <%= ENV['DB_USERNAME'] %>
-    password: <%= ENV['DB_PASSWORD'] %>
-  cache:
-    <<: *primary_production
-    database: <%= ENV['DB_NAME'] %>
-    migrations_paths: db/cache_migrate
-  queue:
-    <<: *primary_production
-    database: <%= ENV['DB_NAME'] %>
-    migrations_paths: db/queue_migrate
-  cable:
-    <<: *primary_production
-    database: <%= ENV['DB_NAME'] %>
-    migrations_paths: db/cable_migrate
+  url: <%= ENV.fetch("DATABASE_URL") %>
