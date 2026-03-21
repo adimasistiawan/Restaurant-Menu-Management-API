@@ -61,3 +61,9 @@ production:
   cable:
     url: <%= ENV.fetch("CABLE_DATABASE_URL", ENV.fetch("DATABASE_URL")) %>
     database_tasks: false
+  queue:
+    url: <%= ENV.fetch("QUEUE_DATABASE_URL", ENV.fetch("DATABASE_URL")) %>
+    database_tasks: false
+  cache:
+    url: <%= ENV.fetch("CACHE_DATABASE_URL", ENV.fetch("DATABASE_URL")) %>
+    database_tasks: false
