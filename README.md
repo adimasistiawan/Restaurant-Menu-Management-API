@@ -214,4 +214,10 @@ rails db:seed
 * Used RESTful conventions for API design
 * Structured error responses for better frontend integration
 * Pagination implemented using Kaminari
+  
+
+## 🌐 Live API
+
+Base URL:
+https://restaurant-menu-management-api-production-75ac.up.railway.app/
 
